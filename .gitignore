@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+dist/
+build/
+.bedrock_agentcore.yaml
+.agentcore/
+evals/results/*.json
+!evals/results/.gitkeep
+.DS_Store

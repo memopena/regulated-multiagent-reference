@@ -1,0 +1,23 @@
+# regulated-multiagent-reference
+
+> Reference implementation of a multi-agent compliance document review system
+> built with Strands Agents, deployable to Amazon Bedrock AgentCore. Reviews
+> synthetic pharma batch records against a GMP-inspired ruleset. Core idea:
+> agents propose, rules decide; the compliance verdict always comes from a
+> deterministic rules engine, never an LLM.
+
+## Docs
+
+- README.md: architecture, quickstart, tool tiers, rule-to-framework mapping
+- docs/architecture.md: architecture decision records (ADRs)
+- infra/README.md: ephemeral deploy-eval-destroy lifecycle (Terraform and AgentCore CLI)
+- data/synthetic/README.md: fixture notice (intentionally non-compliant synthetic data)
+- data/synthetic/answer_keys.yaml: published answer key of seeded deviations
+- evals/cases.yaml: eval cases with expected verdicts and failed rules
+
+## Run (no AWS account needed)
+
+- pip install -e ".[dev]"
+- pytest
+- python evals/run_evals.py
+- python demo.py --offline data/synthetic/batch_record_003_multiple_violations.md

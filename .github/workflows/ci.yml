@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Tests and offline evals
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Unit tests (deterministic core, no credentials)
+        run: pytest -q
+      - name: Offline evals (gate)
+        run: python evals/run_evals.py --json evals/results/ci-latest.json
+      - name: Upload eval results
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results/ci-latest.json
+
+  security:
+    name: Static analysis and dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tooling
+        run: pip install bandit pip-audit
+      - name: Bandit (SAST on all source, AI-generated included)
+        run: bandit -r src -ll
+      - name: pip-audit (known CVEs in dependencies)
+        run: |
+          pip install -e .
+          pip-audit

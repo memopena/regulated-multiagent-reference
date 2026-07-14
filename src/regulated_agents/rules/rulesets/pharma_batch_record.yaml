@@ -1,0 +1,83 @@
+name: pharma-batch-record-v1
+description: >
+  GMP-inspired checks for synthetic batch manufacturing records.
+  Illustrative only: rules are modeled on public GMP concepts
+  (batch identification, signatures, deviation/CAPA linkage, storage
+  conditions) and apply exclusively to the synthetic documents in
+  data/synthetic/. Not a real regulatory ruleset.
+
+  Each rule carries `frameworks` tags: illustrative pointers to the public
+  regulatory concepts the rule is modeled on (21 CFR Parts 11 and 211,
+  EU GMP chapters and annexes, ICH Q10, ALCOA+ data-integrity attributes).
+  Tags propagate into findings and the audit trail so every verdict is
+  traceable to the concept it enforces. They are educational mappings,
+  not regulatory advice.
+
+rules:
+  - id: BR-001
+    type: required_field
+    field: batch_id
+    severity: critical
+    message: Batch ID is mandatory on every batch record
+    frameworks: ["21 CFR 211.188", "ALCOA+ Attributable"]
+
+  - id: BR-002
+    type: regex
+    field: batch_id
+    pattern: 'B-\d{4}-\d{3}'
+    severity: major
+    message: Batch ID must follow the B-YYYY-NNN format
+    frameworks: ["EU GMP Chapter 4", "ALCOA+ Consistent"]
+
+  - id: BR-003
+    type: required_field
+    field: manufacturing_date
+    severity: critical
+    frameworks: ["21 CFR 211.188", "ALCOA+ Contemporaneous"]
+
+  - id: BR-004
+    type: regex
+    field: manufacturing_date
+    pattern: '\d{4}-\d{2}-\d{2}'
+    severity: major
+    message: Manufacturing date must be ISO 8601 (YYYY-MM-DD)
+    frameworks: ["EU GMP Chapter 4", "ALCOA+ Legible"]
+
+  - id: BR-005
+    type: numeric_range
+    field: storage_temp_c
+    min: 2
+    max: 8
+    severity: critical
+    message: Cold-chain storage temperature out of the 2-8 C validated range
+    frameworks: ["21 CFR 211.142", "EU GMP Annex 15"]
+
+  - id: BR-006
+    type: required_field
+    field: qa_signature
+    severity: critical
+    message: QA release signature is missing
+    frameworks: ["21 CFR 211.192", "21 CFR 11.50", "ALCOA+ Attributable"]
+
+  - id: BR-007
+    type: required_field
+    field: production_signature
+    severity: major
+    message: Production supervisor signature is missing
+    frameworks: ["21 CFR 211.188", "ALCOA+ Attributable"]
+
+  - id: BR-008
+    type: conditional_required
+    if_field: deviations
+    then_field: capa_reference
+    severity: critical
+    message: A recorded deviation requires a linked CAPA reference
+    frameworks: ["21 CFR 211.192", "ICH Q10 (CAPA)"]
+
+  - id: BR-009
+    type: enum
+    field: batch_status
+    allowed: [released, quarantined, rejected]
+    severity: major
+    message: Batch status must be one of released, quarantined, rejected
+    frameworks: ["EU GMP Annex 16", "ALCOA+ Consistent"]

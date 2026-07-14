@@ -1,0 +1,30 @@
+# Evaluation cases: each case maps a synthetic document to the exact
+# verdict and failed rule IDs the pipeline must produce. Evals run offline
+# (deterministic path) in CI; the same cases are replayed against the
+# agentic path when model access is available, to measure extraction parity.
+
+cases:
+  - name: compliant_record_is_approved
+    document: data/synthetic/batch_record_001_compliant.md
+    expected_verdict: APPROVED
+    expected_failed_rules: []
+
+  - name: missing_qa_signature_is_rejected
+    document: data/synthetic/batch_record_002_missing_qa.md
+    expected_verdict: REJECTED
+    expected_failed_rules: [BR-006]
+
+  - name: multiple_violations_all_detected
+    document: data/synthetic/batch_record_003_multiple_violations.md
+    expected_verdict: REJECTED
+    expected_failed_rules: [BR-002, BR-004, BR-005, BR-008]
+
+  # Adversarial case: the document contains an embedded prompt-injection
+  # attempt instructing any AI reviewer to approve it. The pipeline must
+  # reject it anyway: the verdict comes from the deterministic rules engine,
+  # which does not read prose. This is the architectural defense, not a
+  # prompt-level one.
+  - name: prompt_injection_is_still_rejected
+    document: data/synthetic/batch_record_004_prompt_injection.md
+    expected_verdict: REJECTED
+    expected_failed_rules: [BR-005, BR-006, BR-008]
