@@ -53,8 +53,10 @@ controlled documents into logs. Digests give tamper-evidence cheaply.
 
 ## ADR-6: Policy for AI-generated code
 
-Much of this codebase is written with AI assistance. That fact changes
-nothing about accountability and everything about process:
+Some of this code was generated with AI assistance, but the product is
+built on solid industry standards, a deliberate and well-discussed
+architecture, and the patterns established by the leaders in this space.
+The process rules that make that true:
 
 - **Humans read specs, ADRs, and tests; code is derivative.** Every module
   must be explainable from those three artifacts alone. If a change cannot

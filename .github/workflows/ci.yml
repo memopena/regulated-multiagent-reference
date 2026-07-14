@@ -36,7 +36,7 @@ jobs:
           python-version: "3.12"
       - name: Install tooling
         run: pip install bandit pip-audit
-      - name: Bandit (SAST on all source, AI-generated included)
+      - name: Bandit (SAST on all source, no exemptions)
         run: bandit -r src -ll
       - name: pip-audit (known CVEs in dependencies)
         run: |
