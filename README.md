@@ -17,17 +17,9 @@ Most agent demos show capability. Regulated industries need something different:
 
 ## Architecture
 
-```
-                 caller (CLI / AgentCore invoke)
-                            |
-                    [ Orchestrator ]          Strands Agent
-                    /       |       \
-          extract_record  validate_record  write_audit_summary
-          (LLM agent)     (deterministic   (LLM agent)
-                           rules engine)
-                                |
-                    pharma_batch_record.yaml
-```
+![Architecture diagram](docs/architecture-diagram.png)
+
+For the full walkthrough (business case, repo tour, frameworks, testing, roadmap, and references), see the [Developer Guide (PDF)](docs/developer-guide.pdf).
 
 The orchestrator uses the agents-as-tools pattern: specialists are exposed as tools, and the orchestrator decides sequencing. Its system prompt forbids overriding the validator verdict, and the trajectory checks verify it did not.
 
@@ -118,6 +110,7 @@ src/regulated_agents/
   parsing.py       offline extractor for synthetic docs
   tracing.py       structured audit trail
   app.py           AgentCore Runtime entrypoint
+docs/              ADRs, developer guide (PDF), architecture diagram
 evals/             cases + offline harness (gates CI)
 tests/             unit tests, no credentials required
 data/synthetic/    generated batch records (no real data)
