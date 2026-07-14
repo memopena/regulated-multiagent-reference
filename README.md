@@ -1,5 +1,7 @@
 # Regulated Multi-Agent Reference
 
+[![ci](https://github.com/memopena/regulated-multiagent-reference/actions/workflows/ci.yml/badge.svg)](https://github.com/memopena/regulated-multiagent-reference/actions/workflows/ci.yml)
+
 A reference implementation of a multi-agent compliance document review system, built with [Strands Agents](https://strandsagents.com) and deployable to [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/). It reviews synthetic pharmaceutical batch records against a GMP-inspired ruleset and produces auditable verdicts.
 
 **Ephemeral by design:** the canonical workflow is deploy, run the evaluations, destroy. The lasting artifacts are this repo, the eval results, and the audit trail, not a standing environment.
